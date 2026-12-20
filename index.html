@@ -14,8 +14,6 @@
   --neve:#f4f8fc;
   --rosso:#c8312b;
   --oro:#f2b134;
-  --pino:#2f6b4f;
-  --blu:#2a6fb8;
   --legno:#8a5a2b;
   --legno-scuro:#6b4320;
   --testo:#1d2a3a;
@@ -23,10 +21,10 @@
   --corpo:"Nunito","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:12px}
+html,body{margin:0}
 body{
-  margin:0;
   min-height:100vh;
+  min-height:100dvh;
   font-family:var(--corpo);
   color:var(--testo);
   background-color:var(--notte);
@@ -38,43 +36,41 @@ body{
     radial-gradient(3px 3px at 170px 130px,#dbe9f8,transparent),
     linear-gradient(180deg,var(--notte) 0%,var(--notte-chiara) 100%);
   background-size:200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,100% 100%;
-  padding:0 16px 40px;
+  background-attachment:fixed;
 }
-.pagina{max-width:980px;margin:0 auto}
 
-.barra{padding:16px 0 0}
-.indietro{
-  display:inline-block;
-  font:600 1rem var(--corpo);
-  color:#fff;
-  background:rgba(255,255,255,.14);
-  border:2px solid rgba(255,255,255,.55);
-  border-radius:999px;
-  padding:8px 18px;
-  cursor:pointer;
+/* La pagina occupa tutta l'altezza dello schermo e le schede si adattano */
+.pagina{
+  max-width:1280px;
+  margin:0 auto;
+  padding:8px 16px 10px;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
 }
-.indietro:hover{background:rgba(255,255,255,.26)}
 
-header{padding:28px 0 30px;text-align:center;color:#fff}
+header{text-align:center;color:#fff;padding:6px 0 12px}
 h1{
-  font:700 clamp(2.4rem,7vw,4rem)/1.05 var(--titoli);
-  margin:0 0 12px;
+  font:700 clamp(1.8rem,6vh,3.2rem)/1.05 var(--titoli);
+  margin:0 0 6px;
   color:#fff;
   text-shadow:0 3px 0 rgba(0,0,0,.25);
 }
 header p{
-  font-size:clamp(1.05rem,2.6vw,1.3rem);
-  max-width:34em;
+  font-size:clamp(.95rem,2.4vh,1.2rem);
+  max-width:36em;
   margin:0 auto;
   color:#e4eefa;
-  line-height:1.45;
+  line-height:1.35;
 }
 
 /* Il tendone della bancarella */
-.bancarella{margin-top:6px}
+.bancarella{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 .tendone{
   position:relative;
-  height:60px;
+  flex:0 0 auto;
+  height:clamp(34px,7vh,60px);
   background:repeating-linear-gradient(90deg,var(--rosso) 0 48px,#fff 48px 96px);
   border-radius:10px 10px 0 0;
 }
@@ -88,67 +84,82 @@ header p{
     radial-gradient(circle at 72px 0,#fff 23.5px,transparent 24px) 0 0/96px 24px repeat-x;
 }
 .banco{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
   margin-top:24px;
   background:
     repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 70px),
     linear-gradient(180deg,#9a6a38,var(--legno));
   border-radius:0 0 18px 18px;
   border-bottom:10px solid var(--legno-scuro);
-  padding:34px 22px 30px;
+  padding:clamp(14px,3.2vh,32px) clamp(12px,2vw,22px) clamp(14px,2.6vh,26px);
 }
 .giochi{
   list-style:none;
   margin:0;
   padding:0;
+  flex:1 1 auto;
+  min-height:0;
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:minmax(210px,1fr);
+  gap:clamp(10px,2vw,22px);
 }
-@media (max-width:680px){
-  .giochi{grid-template-columns:1fr}
-  .banco{padding:26px 14px 24px}
+@media (max-width:859px){
+  .giochi{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(190px,1fr)}
 }
 
 .gioco{
   background:var(--neve);
-  border-radius:20px;
-  border-top:12px solid var(--colore);
+  border-radius:18px;
+  border-top:10px solid var(--colore);
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  box-shadow:0 6px 0 rgba(0,0,0,.22);
+  min-height:0;
+  box-shadow:0 5px 0 rgba(0,0,0,.22);
 }
-.foto{
-  display:block;
-  width:100%;
-  aspect-ratio:16/10;
-  object-fit:cover;
-  object-position:var(--pos,50% 50%);
+/* la foto occupa lo spazio che resta nella scheda */
+.vetrina{
+  position:relative;
+  flex:1 1 0;
+  min-height:64px;
   background:#dbe9f8;
 }
+.foto{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:var(--pos,50% 50%);
+}
 .corpo{
+  flex:0 0 auto;
   display:flex;
   flex-direction:column;
-  gap:10px;
-  padding:16px 22px 22px;
+  gap:6px;
+  padding:clamp(8px,1.6vh,14px) clamp(10px,1.4vw,18px) clamp(10px,1.8vh,16px);
 }
 .gioco h2{
-  font:600 1.5rem/1.15 var(--titoli);
+  font:600 clamp(1.05rem,1.55vw,1.4rem)/1.15 var(--titoli);
   margin:0;
   color:var(--notte);
 }
-.argomento{margin:0;font-size:1.1rem;line-height:1.4}
-.dettagli{margin:0;font-size:.98rem;color:#46566b}
+.argomento{margin:0;font-size:clamp(.92rem,1.2vw,1.05rem);line-height:1.3}
+.dettagli{margin:0;font-size:.9rem;color:#46566b}
 .gioca{
   align-self:flex-start;
-  margin-top:6px;
-  font:700 1.15rem var(--titoli);
+  margin-top:4px;
+  font:700 clamp(1rem,1.5vw,1.15rem) var(--titoli);
   text-decoration:none;
   color:var(--notte);
   background:var(--oro);
   border:0;
   border-radius:999px;
-  padding:11px 30px;
+  padding:9px 26px;
   box-shadow:0 4px 0 #b9811a;
 }
 .gioca:hover{background:#f7c25a}
@@ -161,19 +172,60 @@ header p{
   pointer-events:none;
 }
 
+footer{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px 22px;
+  padding:clamp(8px,1.6vh,16px) 0 0;
+}
+.auguri{
+  margin:0;
+  font:600 clamp(1.1rem,3.2vh,1.7rem)/1.25 var(--titoli);
+  color:var(--oro);
+  text-align:center;
+}
+.indietro{
+  font:600 .95rem var(--corpo);
+  color:#fff;
+  background:rgba(255,255,255,.14);
+  border:2px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  padding:6px 16px;
+  cursor:pointer;
+}
+.indietro:hover{background:rgba(255,255,255,.26)}
+
 .indietro:focus-visible,.gioca:focus-visible{
   outline:4px solid #fff;
   outline-offset:3px;
   box-shadow:0 0 0 7px var(--notte);
 }
 
-footer{
-  text-align:center;
-  padding:34px 0 0;
-  font:600 clamp(1.3rem,4vw,1.8rem)/1.3 var(--titoli);
-  color:var(--oro);
+/* schermi piccoli o bassi: meno testo, più spazio per le foto */
+@media (max-width:600px),(max-height:640px){
+  .dettagli{display:none}
 }
-
+@media (max-width:600px){
+  .pagina{padding-top:6px}
+  header{padding:2px 0 8px}
+  header p{display:none}
+  h1{font-size:clamp(1.6rem,5vh,2.2rem);margin:0}
+  .tendone{height:clamp(30px,5vh,44px)}
+  .auguri{font-size:1.1rem}
+  .indietro{padding:4px 14px}
+}
+@media (max-width:600px) and (max-height:780px){
+  .argomento{display:none}
+}
+@media (max-height:520px){
+  header p{display:none}
+  header{padding-bottom:6px}
+  .giochi{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,1fr)}
+  .argomento{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   .gioca:active{transform:none}
 }
@@ -181,10 +233,6 @@ footer{
 </head>
 <body>
 <div class="pagina">
-  <div class="barra">
-    <button type="button" class="indietro" id="indietro">Torna indietro</button>
-  </div>
-
   <header>
     <h1>Quiz di Natale</h1>
     <p>Quattro quiz per ripassare durante le vacanze. Scegli un gioco e premi Gioca!</p>
@@ -197,7 +245,10 @@ footer{
     </div>
   </main>
 
-  <footer>Tanti auguri dal vostro maestro Maurizio</footer>
+  <footer>
+    <p class="auguri">Tanti auguri dal vostro maestro Maurizio</p>
+    <button type="button" class="indietro" id="indietro">Torna indietro</button>
+  </footer>
 </div>
 
 <script>
@@ -232,6 +283,7 @@ const QUIZ = [
     immagine: "renne",
     descrizione: "Babbo Natale su una slitta trainata da una renna",
     posizione: "50% 50%",
+    adatta: "contain",
     colore: "#2f9d6b",
     link: "https://take.panquiz.com/2236-8564-9834"
   },
@@ -277,6 +329,7 @@ QUIZ.forEach(q => {
   foto.src = IMG[q.immagine];
   foto.alt = q.descrizione;
   foto.style.setProperty("--pos", q.posizione);
+  if (q.adatta === "contain") { foto.style.objectFit = "contain"; }
 
   const h2 = document.createElement("h2");
   h2.textContent = q.titolo;
@@ -306,7 +359,11 @@ QUIZ.forEach(q => {
   const corpo = document.createElement("div");
   corpo.className = "corpo";
   corpo.append(h2, arg, det, a);
-  li.append(foto, corpo);
+  const vetrina = document.createElement("div");
+  vetrina.className = "vetrina";
+  vetrina.appendChild(foto);
+  if (q.adatta === "contain") { vetrina.style.background = "#f4f8fc"; }
+  li.append(vetrina, corpo);
   lista.appendChild(li);
 });
 
